@@ -1,0 +1,112 @@
+version: "3.9"
+
+# Compose dédié aux tests : Redis éphémère, MySQL de test, pas de frontend
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: stage_mysql_test
+    environment:
+      MYSQL_ROOT_PASSWORD: testpass
+      MYSQL_DATABASE: stage_db_test
+      MYSQL_USER: test_user
+      MYSQL_PASSWORD: test_pass
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "--password=testpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+  redis:
+    image: redis/redis-stack:7.2.0-v9
+    container_name: stage_redis_test
+    ports:
+      - "6380:6379"
+    tmpfs:
+      - /data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: stage_backend_test
+    ports:
+      - "4001:4000"
+    environment:
+      NODE_ENV: test
+      PORT: 4000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: test_user
+      DB_PASSWORD: test_pass
+      DB_DATABASE: stage_db_test
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:4000/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: stage_rag_api_test
+    ports:
+      - "8000:8000"
+    environment:
+      REDIS_URL: redis://redis:6379
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  tests:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: stage_tests
+    command: >
+      sh -c "pip install pytest pytest-asyncio httpx --quiet &&
+             pytest /tests -v --tb=short --color=yes
+             --junit-xml=/reports/test-results.xml 2>&1 | tee /reports/test-output.log;
+             EXIT_CODE=$$?;
+             echo ''; echo '=== TEST SUMMARY ===';
+             tail -20 /reports/test-output.log;
+             exit $$EXIT_CODE"
+    environment:
+      API_URL: http://api:8000
+      BACKEND_URL: http://backend:4000
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ./tests:/tests:ro
+      - ./reports:/reports
+    depends_on:
+      api:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    restart: "no"
+
+networks:
+  default:
+    name: stage_test_network

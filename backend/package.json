@@ -1,0 +1,19 @@
+{
+  "name": "stage-backend",
+  "version": "2.0.0",
+  "description": "API backend pour la plateforme de déclaration de stages (Devoir 8)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.0",
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "mysql2": "^3.2.0"
+  }
+}

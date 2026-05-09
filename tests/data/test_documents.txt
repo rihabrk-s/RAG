@@ -1,0 +1,28 @@
+DOCUMENTS DE TEST — CHATBOT RAG STAGE DECLARATION
+
+Ce fichier contient les données de test pour valider le pipeline RAG.
+
+SECTION 1 — PROCÉDURES ADMINISTRATIVES
+Les étudiants doivent soumettre leur déclaration de stage au minimum trois semaines avant le début du stage.
+La déclaration doit être complétée en ligne via le portail étudiant et validée par le responsable pédagogique.
+Tout stage doit faire l'objet d'une convention tripartite signée par l'étudiant, l'entreprise et l'établissement.
+
+SECTION 2 — CONDITIONS FINANCIÈRES
+La gratification est obligatoire pour tout stage d'une durée supérieure à deux mois consécutifs.
+Le montant minimum est calculé sur la base de 15% du plafond horaire de la Sécurité Sociale.
+Cette gratification est exonérée de charges sociales dans la limite du montant légal.
+
+SECTION 3 — ÉVALUATION
+L'évaluation finale du stage se compose de trois éléments : le rapport écrit (50%), la soutenance orale (30%), et l'avis du tuteur entreprise (20%).
+Le rapport de stage doit être remis dans les quinze jours suivant la fin du stage.
+La soutenance orale a lieu dans le mois suivant la remise du rapport.
+
+SECTION 4 — STAGES INTERNATIONAUX
+Pour les stages à l'étranger, des démarches supplémentaires sont requises.
+L'étudiant doit souscrire une assurance rapatriement valide pour toute la durée du séjour.
+Un visa de travail peut être nécessaire pour les stages hors Union Européenne.
+
+SECTION 5 — DROITS DU STAGIAIRE
+Le stagiaire bénéficie des mêmes protections en matière de santé et de sécurité que les salariés.
+Il a accès aux mêmes équipements et locaux que les employés pour l'accomplissement de ses missions.
+Le stagiaire est soumis à la confidentialité et doit respecter le règlement intérieur de l'entreprise.
